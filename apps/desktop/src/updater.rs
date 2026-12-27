@@ -112,6 +112,14 @@ fn sha256_file(path: &Path) -> R<String> {
         .collect())
 }
 
+fn sidecar_path(dest: &Path) -> PathBuf {
+    let name = dest
+        .file_name()
+        .and_then(|n| n.to_str())
+        .unwrap_or("update");
+    dest.with_file_name(format!("{name}.sha256"))
+}
+
 fn validate_release_url(url: &str) -> R<String> {
     let url = url.trim();
     if !url.starts_with(RELEASE_PREFIX)
@@ -344,6 +352,8 @@ fn update_download_blocking(
     let dir = updates_root()?.join(&version);
     fs::create_dir_all(&dir).map_err(|e| format!("无法创建更新缓存目录：{e}"))?;
     let dest = dir.join(&name);
+    let sidecar = sidecar_path(&dest);
+    let _ = fs::remove_file(&sidecar);
     if dest.exists() {
         let _ = fs::remove_file(&dest);
     }
@@ -397,6 +407,13 @@ fn update_download_blocking(
         }
         verified = true;
     }
+    if verified {
+        let line = format!("{digest}  {name}\n");
+        if let Err(e) = fs::write(&sidecar, line) {
+            let _ = fs::remove_file(&dest);
+            return Err(format!("无法写入更新校验记录：{e}"));
+        }
+    }
     Ok(json!({
         "ok": true,
         "path": dest.to_string_lossy(),
@@ -423,6 +440,19 @@ fn validate_downloaded(path: &str) -> R<PathBuf> {
         .unwrap_or_default();
     if ext != "exe" && ext != "zip" {
         return Err("更新包类型不受支持（仅支持 .exe 安装包或 .zip 便携包）".into());
+    }
+    let name = p
+        .file_name()
+        .and_then(|n| n.to_str())
+        .ok_or_else(|| "更新包文件名不合法".to_string())?;
+    let sidecar = sidecar_path(&p);
+    let manifest = fs::read_to_string(&sidecar)
+        .map_err(|_| "更新包没有通过 SHA-256 校验记录，已拒绝自动安装".to_string())?;
+    let expected = parse_checksum(&manifest, name)
+        .ok_or_else(|| "更新包校验记录格式不正确，已拒绝自动安装".to_string())?;
+    let actual = sha256_file(&p)?;
+    if !expected.eq_ignore_ascii_case(&actual) {
+        return Err("更新包校验记录不匹配，已拒绝自动安装".into());
     }
     Ok(p)
 }
@@ -475,7 +505,7 @@ pub fn update_install(app: AppHandle, path: String) -> R<Value> {
     } else {
         let folder = p.parent().unwrap_or(Path::new(".")).to_path_buf();
         std::process::Command::new("explorer")
-            .arg(format!("/select,{}", p.display()))
+            .arg(format!("/select,\"{}\"", p.display()))
             .spawn()
             .map_err(|e| format!("无法打开更新包所在文件夹：{e}"))?;
         Ok(json!({
