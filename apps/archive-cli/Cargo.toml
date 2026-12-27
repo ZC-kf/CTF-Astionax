@@ -1,0 +1,15 @@
+[package]
+name = "ccb-archive-cli"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+ccb-commands.workspace = true
+ccb-archive.workspace = true
+serde_json.workspace = true
+
+ccb-capture={path="../../crates/capture"}

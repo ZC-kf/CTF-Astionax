@@ -1,0 +1,87 @@
+/* 批次 C：批量导入结果 / 全场副本缺项 / WP 分层 / 队内交付清单 / 最近备份摘要 */
+.dlv-panel{display:grid;gap:10px;min-width:0;overflow-wrap:anywhere}
+.dlv-card{display:grid;gap:4px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow-wrap:anywhere}
+.dlv-card small{color:var(--muted);font-size:12px}
+.dlv-card b{font-size:15px;line-height:1.4}
+.dlv-card .hint{margin:0;font-size:12.5px;line-height:1.55}
+.dlv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;min-width:0;margin:6px 0}
+.dlv-list{list-style:none;margin:0;padding:0;display:grid;gap:4px;min-width:0}
+.dlv-item{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;line-height:1.55}
+.dlv-detail{color:var(--muted);font-size:12.5px;min-width:0;overflow-wrap:anywhere}
+.dlv-badge{display:inline-flex;align-items:center;flex:none;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700;white-space:nowrap;line-height:1.5}
+.dlv-badge.ok{color:var(--ok);border-color:rgba(64,201,119,.35);background:rgba(64,201,119,.12)}
+.dlv-badge.missing{color:var(--bad);border-color:rgba(250,66,62,.35);background:rgba(250,66,62,.1)}
+.dlv-badge.unknown{color:var(--warn);border-color:rgba(244,198,106,.38);background:rgba(244,198,106,.1)}
+.dlv-ok{color:var(--ok);margin:6px 0 0;font-size:12.5px}
+.dlv-warn{color:var(--warn);font-size:12.5px;margin:0;overflow-wrap:anywhere}
+.dlv-advisory{color:var(--warn);font-size:12.5px;margin:6px 0 0;overflow-wrap:anywhere}
+.dlv-muted{color:var(--muted)}
+.dlv-wpline{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.dlv-summary{margin:0;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.dlv-table{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+.dlv-table th,.dlv-table td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.dlv-table th{color:var(--muted);font-weight:600;background:#101013}
+.dlv-details{margin:6px 0 0;min-width:0}
+.dlv-details>summary{cursor:pointer;overflow-wrap:anywhere;min-width:0;line-height:1.5}
+.dlv-tasklist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;min-width:0}
+.dlv-task{border:1px solid var(--line);border-radius:7px;padding:6px 9px;min-width:0;background:#0F0F12}
+.dlv-task>summary{cursor:pointer;overflow-wrap:anywhere;min-width:0;line-height:1.55}
+.dlv-task .dlv-list{margin-top:6px}
+.dlv-backup{display:grid;gap:8px;min-width:0}
+.dlv-backup .path{overflow-wrap:anywhere;word-break:break-all}
+.handoff-delivery{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-width:0;overflow-wrap:anywhere}
+.handoff-delivery>summary{cursor:pointer;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.dlv-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+/* 交接队列总览（工具页）+ 详情 Handoff 状态徽标 / BTFLy 槽位提示 */
+.handoff-queue{display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}
+.handoff-queue-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;min-width:0}
+.handoff-queue-head h3{margin:0}
+.handoff-queue-head .actions{display:flex;gap:8px;flex-wrap:wrap;min-width:0}
+.handoff-queue-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;min-width:0}
+.handoff-stat{display:grid;gap:2px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel);min-width:0}
+.handoff-stat span{color:var(--muted);font-size:12px;line-height:1.4}
+.handoff-stat b{font-size:18px;font-variant-numeric:tabular-nums;line-height:1.25}
+.handoff-stat small{color:var(--bad);font-size:11.5px;line-height:1.45}
+.handoff-stat-slot[data-over="true"]{border-color:rgba(250,66,62,.45);background:rgba(250,66,62,.08)}
+.handoff-queue-ready{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel);min-width:0}
+.handoff-queue-ready .hint{margin:0}
+.handoff-queue-ready-line{font-size:12.5px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.handoff-queue-missing{color:var(--warn);font-size:12.5px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.handoff-queue-models{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;line-height:1.5;min-width:0;color:var(--muted)}
+.handoff-queue-models.ok{color:var(--ok)}
+.handoff-queue-models.warn{color:var(--warn)}
+.handoff-queue-models .plat-linkbtn{font-size:12px}
+.handoff-ready-models{display:grid;gap:6px;margin:8px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#101013;min-width:0;overflow-wrap:anywhere}
+.handoff-ready-models.ok{border-color:rgba(64,201,119,.35);background:rgba(64,201,119,.06)}
+.handoff-ready-models.warn{border-color:rgba(244,198,106,.38);background:rgba(244,198,106,.06)}
+.handoff-ready-models-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.handoff-ready-models-head b{font-size:12.5px;font-weight:650}
+.handoff-ready-models-badge{display:inline-flex;align-items:center;flex:none;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--muted)}
+.handoff-ready-models-badge.ok{color:var(--ok);border-color:rgba(64,201,119,.35);background:rgba(64,201,119,.12)}
+.handoff-ready-models-badge.warn{color:var(--warn);border-color:rgba(244,198,106,.38);background:rgba(244,198,106,.1)}
+.handoff-ready-models-head .handoff-goto-models{font-size:12px;padding:3px 9px;margin-left:auto}
+.handoff-ready-models-list{list-style:none;margin:0;padding:0;display:grid;gap:4px;min-width:0}
+.handoff-ready-models-list li{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap;font-size:12.5px;line-height:1.5;min-width:0}
+.handoff-ready-models-list li small{color:var(--muted);font-size:11.5px}
+.handoff-models-label{color:var(--muted);flex:none}
+.handoff-models-text{font-weight:550}
+.handoff-ready-models-list li.ok .handoff-models-text{color:var(--ok)}
+.handoff-ready-models-list li.missing .handoff-models-text{color:var(--warn)}
+.handoff-empty{display:grid;gap:8px;border:1px dashed var(--line);border-radius:10px;padding:12px;min-width:0}
+.handoff-empty p{margin:0;line-height:1.55}
+.handoff-empty .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.handoff-queue-tablewrap{overflow-x:auto;min-width:0;max-width:100%}
+.handoff-queue-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:880px}
+.handoff-queue-table th,.handoff-queue-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.handoff-queue-table th{color:var(--muted);font-weight:600;background:#101013;white-space:nowrap}
+.handoff-queue-table td b{display:block;line-height:1.45}
+.handoff-queue-table td small{display:block;color:var(--muted);font-size:11.5px}
+.handoff-queue-table td button{white-space:nowrap}
+.handoff-state-badge{display:inline-flex;align-items:center;flex:none;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700;white-space:nowrap;line-height:1.5}
+.handoff-state-badge.queued{color:var(--warn);border-color:rgba(244,198,106,.38);background:rgba(244,198,106,.1)}
+.handoff-state-badge.dispatched{color:#6cb6ff;border-color:rgba(108,182,255,.4);background:rgba(108,182,255,.12)}
+.handoff-state-badge.returned{color:#a99cff;border-color:rgba(169,156,255,.4);background:rgba(169,156,255,.12)}
+.handoff-state-badge.submitted{color:var(--ok);border-color:rgba(64,201,119,.35);background:rgba(64,201,119,.12)}
+.handoff-state-badge.cancelled,.handoff-state-badge.none{color:var(--muted);border-color:var(--line);background:rgba(255,255,255,.03)}
+.handoff-statebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0;min-width:0}
+.handoff-slot-hint{color:var(--muted);font-size:12.5px;line-height:1.5;min-width:0;overflow-wrap:anywhere}

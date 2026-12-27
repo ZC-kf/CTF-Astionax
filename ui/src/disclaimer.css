@@ -1,0 +1,44 @@
+.disclaimer-screen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:auto;padding:24px 18px;background:radial-gradient(900px 560px at 50% -8%,rgba(166,125,242,.18),transparent 62%),radial-gradient(620px 420px at 92% 105%,rgba(245,165,36,.07),transparent 70%),var(--bg,#000);color:var(--fg,#fff);font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+.disclaimer-card{width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:22px 26px 18px;border:1px solid #2E2E35;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 28%),var(--panel,#0B0B0D);box-shadow:0 28px 90px rgba(0,0,0,.72)}
+.disclaimer-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line,#2B2B30)}
+.disclaimer-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.disclaimer-logo{height:30px;width:auto;max-width:70px;object-fit:contain;flex:none;display:block}
+.disclaimer-brand-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+.disclaimer-brand-text small{color:var(--muted,#9A9AA6);font-size:11px;letter-spacing:.04em;line-height:1.35}
+.disclaimer-brand-text strong{color:#F0F0F5;font-size:13px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.disclaimer-lock{display:inline-flex;align-items:center;gap:5px;flex:none;padding:4px 9px;border:1px solid rgba(245,165,36,.38);border-radius:999px;background:rgba(245,165,36,.075);color:#FFD58A;font-size:11px;font-weight:600;white-space:nowrap}
+.disclaimer-lock svg{width:12px;height:12px}
+.disclaimer-alert{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;margin-bottom:15px;border:1px solid rgba(245,165,36,.42);border-left:3px solid #F5A524;border-radius:9px;background:linear-gradient(90deg,rgba(245,165,36,.12),rgba(245,165,36,.035))}
+.disclaimer-alert-icon{flex:none;display:grid;place-items:center;width:28px;height:28px;margin-top:1px;border-radius:7px;background:rgba(245,165,36,.16);color:#FFC45C}
+.disclaimer-alert-icon svg{width:18px;height:18px}
+.disclaimer-alert strong{display:block;margin-bottom:3px;color:#FFD58A;font-size:13px;font-weight:650;letter-spacing:.01em}
+.disclaimer-alert p{margin:0;color:#D8D0C0;font-size:12.5px;line-height:1.6}
+.disclaimer-title-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.disclaimer-kicker{margin:0 0 4px;color:var(--accent,#A67DF2);font-size:10px;font-weight:700;letter-spacing:.14em}
+.disclaimer-title-row h1{margin:0;color:#fff;font-size:1.46rem;line-height:1.25;font-weight:660;letter-spacing:.01em}
+.disclaimer-shield{flex:none;width:34px;height:34px;color:var(--accent,#A67DF2);opacity:.85}
+.disclaimer-rules{display:grid;gap:7px;margin-bottom:11px}
+.disclaimer-rule{display:flex;align-items:flex-start;gap:11px;padding:10px 12px;border:1px solid var(--line,#2B2B30);border-radius:8px;background:#0F0F12}
+.disclaimer-rule-warn{border-color:rgba(245,165,36,.22);background:rgba(245,165,36,.025)}
+.disclaimer-num{flex:none;display:grid;place-items:center;width:26px;height:22px;margin-top:1px;border:1px solid rgba(166,125,242,.32);border-radius:5px;background:rgba(166,125,242,.085);color:#D6C4FF;font-family:Consolas,"Courier New",monospace;font-size:10.5px;font-weight:700}
+.disclaimer-rule-warn .disclaimer-num{border-color:rgba(245,165,36,.34);background:rgba(245,165,36,.08);color:#FFD58A}
+.disclaimer-rule h2{margin:0 0 2px;color:#F3F3F8;font-size:12.8px;font-weight:650;line-height:1.4}
+.disclaimer-rule p{margin:0;color:#B9B9C4;font-size:12px;line-height:1.62}
+.disclaimer-license{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 12px;color:var(--muted,#8E8E9A);font-size:11px;line-height:1.5}
+.disclaimer-license svg{width:13px;height:13px;color:var(--accent,#A67DF2)}
+.disclaimer-license strong{color:#D6C4FF;font-weight:600}
+.disclaimer-license code{font-family:Consolas,"Courier New",monospace;font-size:10.5px;color:#D6C4FF}
+.disclaimer-check{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border:1px solid #35353D;border-radius:9px;background:#141418;cursor:pointer;line-height:1.65;font-size:12.8px;color:#E9E9EF;transition:border-color .15s,background .15s}
+.disclaimer-check:hover{border-color:#4A4A55;background:#17171C}
+.disclaimer-check input{appearance:none;width:18px;height:18px;margin:2px 0 0;flex:none;border:1px solid #5A5A65;border-radius:5px;background:#0B0B0D;display:grid;place-items:center;cursor:pointer;transition:border-color .15s,background .15s}
+.disclaimer-check input:checked{border-color:var(--accent,#A67DF2);background:var(--accent,#A67DF2)}
+.disclaimer-check input:checked::after{content:"";width:9px;height:5px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(-45deg) translate(1px,-1px)}
+.disclaimer-check input:focus-visible{outline:2px solid var(--accent,#A67DF2);outline-offset:3px}
+.disclaimer-check strong{color:#fff;font-weight:600}
+.disclaimer-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px}
+.disclaimer-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:152px;padding:9px 20px;font-size:13.5px;font-weight:600}
+.disclaimer-actions button svg{width:15px;height:15px}
+.disclaimer-hint{display:flex;align-items:flex-start;gap:6px;max-width:360px;color:var(--muted,#8E8E9A);font-size:11px;line-height:1.55}
+.disclaimer-hint svg{flex:none;width:12px;height:12px;margin-top:2px;color:#8E8E9A}
+.disclaimer-foot{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line,#2B2B30);color:#777783;font-size:11px;text-align:center;letter-spacing:.01em}
+@media(max-width:620px){.disclaimer-card{padding:18px 16px 15px;max-height:calc(100vh - 20px)}.disclaimer-bar{align-items:flex-start;flex-direction:column;gap:8px}.disclaimer-actions{align-items:flex-start;flex-direction:column;gap:9px}.disclaimer-actions button{width:100%}.disclaimer-hint{max-width:none}.disclaimer-title-row h1{font-size:1.28rem}.disclaimer-shield{display:none}}

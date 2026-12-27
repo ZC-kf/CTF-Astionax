@@ -1,0 +1,24 @@
+[package]
+name = "ccb-archive"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+ccb-domain.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+rusqlite.workspace = true
+
+getrandom = {version="0.4", features=["std"]}
+
+ccb-win-platform={path="../win-platform"}
+rust_xlsxwriter = { version = "0.106.0", default-features = false }
+
+base64 = "0.22.1"
+chrono = {version="0.4.46",default-features=false,features=["std"]}
+png = "0.18.1"

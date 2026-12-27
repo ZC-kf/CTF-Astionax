@@ -1,0 +1,18 @@
+[package]
+name="ccb-archive-host"
+edition.workspace=true
+version.workspace=true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace=true
+publish=false
+
+[dependencies]
+ccb-archive.workspace=true
+ccb-commands.workspace=true
+ccb-harness={path="../../crates/harness"}
+serde_json.workspace=true
+serde.workspace=true
+getrandom={version="0.4",features=["std"]}
+tokio={version="1",features=["net","rt","time","io-util"]}
+windows-sys={version="0.61",features=["Win32_Foundation","Win32_Security","Win32_Security_Authorization","Win32_System_Threading","Win32_System_Pipes","Win32_System_RemoteDesktop"]}

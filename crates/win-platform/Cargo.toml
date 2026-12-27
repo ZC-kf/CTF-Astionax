@@ -1,0 +1,10 @@
+[package]
+name="ccb-win-platform"
+edition.workspace=true
+version.workspace=true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace=true
+publish=false
+[dependencies]
+windows-sys={version="0.61",features=["Win32_Foundation","Win32_Storage_FileSystem","Win32_Networking_WinHttp","Win32_Security_Cryptography"]}

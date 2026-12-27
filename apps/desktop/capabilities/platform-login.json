@@ -1,0 +1,21 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "platform-login",
+  "description": "Allow the embedded platform login window (local shell + external http/https login pages, including non-default ports) to use the core event IPC layer.",
+  "local": true,
+  "windows": [
+    "platform-login",
+    "platform-login-*"
+  ],
+  "remote": {
+    "urls": [
+      "http://*",
+      "http://*:*",
+      "https://*",
+      "https://*:*"
+    ]
+  },
+  "permissions": [
+    "core:event:default"
+  ]
+}

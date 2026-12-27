@@ -1,0 +1,120 @@
+[
+  {
+    "repo": "dropbox/rust-alloc-no-stdlib",
+    "commit": "ae42d22078b98549e987d2f03d12df7b984fde47",
+    "files": [
+      {
+        "file": "cd496ba72eb37e83a44958358d1f89a8a28cbc15.txt",
+        "hash": "C0C56F26D9C051CAC4D200C34C84E7AE9AAA853E01A982A1DF08B09931E518AE",
+        "name": "LICENSE"
+      }
+    ],
+    "crates": [
+      "alloc-stdlib"
+    ]
+  },
+  {
+    "repo": "servo/stylo",
+    "commit": "635e1a19d02960588a00e189bd4bd5bdb150ec3d",
+    "files": [
+      {
+        "file": "mpl-2.0.txt",
+        "hash": "FAB3DD6BDAB226F1C08630B1DD917E11FCB4EC5E1E020E2C16F83A0A13863E85",
+        "name": "selectors/lib.rs"
+      }
+    ],
+    "note": "MPL 2.0 notice in selectors/lib.rs. Standard text copied from cssparser 0.36.0 LICENSE in the locked dependency tree.",
+    "crates": [
+      "selectors"
+    ]
+  },
+  {
+    "repo": "tauri-apps/tauri",
+    "commit": "6f6ab1207bb3923c2721fbc67d2fdb1c8deb0c7a",
+    "files": [
+      {
+        "file": "b08530d59433b3060f4fad8751ac2610c0b0aff3.txt",
+        "hash": "9DD42EA92CFF2EDE5CD477CBFCCE051B2D0115C0AC7F368EE88CB545055DFF1D",
+        "name": "LICENSE_MIT"
+      },
+      {
+        "file": "f433b1a53f5b830a205fd2df78e2b34974656c7b.txt",
+        "hash": "0D542E0C8804E39AA7F37EB00DA5A762149DC682D7829451287E11B938E94594",
+        "name": "LICENSE_APACHE-2.0"
+      }
+    ],
+    "crates": [
+      "tauri-plugin"
+    ]
+  },
+  {
+    "repo": "open-i18n/rust-unic",
+    "commit": "5878605364af97a3358368a6eaef02104af2e016",
+    "files": [
+      {
+        "file": "31aa79387f27e730e33d871925e152e35e428031.txt",
+        "hash": "23F18E03DC49DF91622FE2A76176497404E46CED8A715D9D2B67A7446571CCA3",
+        "name": "LICENSE-MIT"
+      },
+      {
+        "file": "16fe87b06e802f094b3fbb0894b137bca2b16ef1.txt",
+        "hash": "A60EEA817514531668D7E00765731449FE14D059D3249E0BC93B36DE45F759F2",
+        "name": "LICENSE-APACHE"
+      }
+    ],
+    "crates": [
+      "unic-char-property",
+      "unic-char-range",
+      "unic-common",
+      "unic-ucd-version"
+    ]
+  },
+  {
+    "repo": "open-i18n/rust-unic",
+    "commit": "8a6ce83063d90b91ae2ce59eddb803edd393fca9",
+    "files": [
+      {
+        "file": "31aa79387f27e730e33d871925e152e35e428031.txt",
+        "hash": "23F18E03DC49DF91622FE2A76176497404E46CED8A715D9D2B67A7446571CCA3",
+        "name": "LICENSE-MIT"
+      },
+      {
+        "file": "16fe87b06e802f094b3fbb0894b137bca2b16ef1.txt",
+        "hash": "A60EEA817514531668D7E00765731449FE14D059D3249E0BC93B36DE45F759F2",
+        "name": "LICENSE-APACHE"
+      }
+    ],
+    "crates": [
+      "unic-ucd-ident"
+    ]
+  },
+  {
+    "repo": "wravery/webview2-rs",
+    "commit": "b74dc5e2b394044bea5191052868ce7a106c202c",
+    "files": [
+      {
+        "file": "de9a7e660e173136b351982a34f715af424ff812.txt",
+        "hash": "0DCF41516E608BBCB6CDC5229FEB7B86FE4A643B85E7DF251133C93408FDAC73",
+        "name": "LICENSE"
+      }
+    ],
+    "crates": [
+      "webview2-com",
+      "webview2-com-sys"
+    ]
+  },
+  {
+    "repo": "wravery/webview2-rs",
+    "commit": "dffa41a8a46d3f5565eefbff2de57d38d399f158",
+    "files": [
+      {
+        "file": "de9a7e660e173136b351982a34f715af424ff812.txt",
+        "hash": "0DCF41516E608BBCB6CDC5229FEB7B86FE4A643B85E7DF251133C93408FDAC73",
+        "name": "LICENSE"
+      }
+    ],
+    "crates": [
+      "webview2-com-macros"
+    ]
+  }
+]

@@ -1,0 +1,52 @@
+/* 批次 C：中控台 Agent 抽屉（Harness）回答来源/状态标注、取消摘要、费用与数据范围提示 */
+.harness-answer{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 auto}
+.harness-answer .harness-bubble{max-width:100%}
+.harness-answer-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.harness-answer-status{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:650;line-height:1.55;white-space:nowrap;color:var(--muted);background:#101013}
+.harness-answer-status.s-advice{color:#B9C4DC;border-color:#2C3446;background:#11151D}
+.harness-answer-status.s-pending{color:var(--warn);border-color:rgba(244,198,106,.45);background:rgba(244,198,106,.1)}
+.harness-answer-status.s-executed{color:#9AD8B2;border-color:rgba(64,201,119,.35);background:rgba(64,201,119,.08)}
+.harness-answer-status.s-verified{color:var(--accent);border-color:rgba(166,125,242,.45);background:rgba(166,125,242,.1)}
+.harness-answer-status.s-partial{color:#FFB3AF;border-color:rgba(250,66,62,.45);background:rgba(250,66,62,.1)}
+.harness-answer-note{font-size:11px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere;min-width:0}
+.harness-answer-meta{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;min-width:0}
+.harness-meta-item{display:inline-flex;align-items:baseline;gap:4px;font-size:11px;line-height:1.55;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;min-width:0;overflow-wrap:anywhere;background:#0E0E11}
+.harness-meta-item em{font-style:normal;color:var(--muted);opacity:.72;flex:none}
+.harness-basis{font-size:11px;color:var(--muted);min-width:0}
+.harness-basis>summary{cursor:pointer;color:var(--muted);font-size:11px;line-height:1.6;user-select:none}
+.harness-basis>summary:hover{color:var(--fg)}
+.harness-basis-body{margin-top:4px;border:1px solid var(--line);border-radius:7px;background:#0B0B0E;padding:7px 9px;display:grid;gap:5px;min-width:0}
+.harness-basis-lead,.harness-basis-empty,.harness-basis-foot{margin:0;font-size:11px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+.harness-basis-foot{opacity:.8}
+.harness-basis-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;font-size:11px;line-height:1.55;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.harness-basis-row b{font-family:Consolas,"Microsoft YaHei UI",monospace;font-weight:600;color:var(--fg);overflow-wrap:anywhere}
+.harness-basis-kind{display:inline-flex;border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.harness-basis-kind.ok{color:#9AD8B2;border-color:rgba(64,201,119,.35)}
+.harness-basis-kind.fail{color:#FFB3AF;border-color:rgba(250,66,62,.45)}
+.harness-basis-kind.run{color:var(--warn);border-color:rgba(244,198,106,.45)}
+.harness-basis-tier{font-size:10.5px;opacity:.72}
+.harness-basis-row time{font-size:10.5px;opacity:.72;white-space:nowrap}
+.harness-basis-text{min-width:0;overflow-wrap:anywhere}
+.harness-basis-args{display:block;width:100%;margin:0;padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:#08080A;font:10.5px/1.5 Consolas,monospace;color:#C9C9D2;white-space:pre-wrap;overflow-wrap:anywhere;max-height:80px;overflow:auto}
+.harness-turn-summary{border:1px solid var(--line);border-radius:8px;background:#0E0E11;padding:8px 10px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.harness-turn-summary>b{font-size:12px;color:var(--warn);font-weight:620}
+.harness-turn-summary[data-abort=network]>b{color:#FFB3AF}
+.harness-turn-summary-note{margin:0;font-size:11.5px;line-height:1.55;color:var(--muted)}
+.harness-turn-summary-sec{display:flex;flex-direction:column;gap:3px;min-width:0}
+.harness-turn-summary-sec>span{font-size:11px;font-weight:600;opacity:.78}
+.harness-turn-summary-sec p{margin:0;font-size:11.5px;color:var(--muted)}
+.harness-turn-summary-sec ul{margin:0;padding-left:16px;display:grid;gap:2px;font-size:11.5px;line-height:1.55;color:var(--fg)}
+.harness-turn-summary small{font-size:10.5px;line-height:1.5;opacity:.78}
+.harness-slow-hint{margin:0;border:1px solid rgba(244,198,106,.45);border-radius:7px;background:rgba(244,198,106,.08);color:var(--warn);font-size:11.5px;line-height:1.55;padding:5px 8px;overflow-wrap:anywhere}
+.harness-scope{border:1px solid var(--line);border-radius:7px;background:#0E0E11;padding:6px 8px;display:flex;flex-direction:column;gap:3px;min-width:0;overflow-wrap:anywhere}
+.harness-scope-line{margin:0;font-size:10.5px;line-height:1.55;color:var(--muted)}
+.harness-scope-line b{color:var(--fg);font-weight:600}
+.harness-scope-more{font-size:10.5px;color:var(--muted);min-width:0}
+.harness-scope-more>summary{cursor:pointer;line-height:1.5}
+.harness-scope-more ul{margin:3px 0 0;padding-left:16px;display:grid;gap:2px;line-height:1.55}
+.harness-scope-warn{margin:0;font-size:10.5px;line-height:1.55;color:var(--warn);border:1px solid rgba(244,198,106,.45);border-radius:6px;padding:4px 6px;background:rgba(244,198,106,.08)}
+.harness-cost-cap{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);flex:none;min-width:0;white-space:nowrap}
+.harness-cost-cap select{border:0;background:transparent;color:var(--fg);font:inherit;font-size:11px;padding:2px 0;max-width:90px;min-width:0;cursor:pointer}
+.harness-cost-cap em{font-style:normal;font-size:10px;opacity:.72}
+.harness-stop-idle{display:inline-flex;align-items:center;gap:4px;font-size:11.5px!important;padding:5px 8px!important;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--muted);flex:none;opacity:.62}
+.harness-stop-idle svg{width:12px;height:12px}

@@ -1,0 +1,17 @@
+[package]
+name = "ccb-harness"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+ccb-archive.workspace = true
+ccb-commands.workspace = true
+ccb-domain.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+ccb-win-platform = { path = "../win-platform" }

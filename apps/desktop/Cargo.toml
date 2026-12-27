@@ -1,0 +1,24 @@
+[package]
+name="ccb-desktop"
+edition.workspace=true
+version.workspace=true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace=true
+publish=false
+
+[features]
+default=["custom-protocol"]
+custom-protocol=["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build={ version="2",features=[] }
+[dependencies]
+tauri={version="2",features=["tray-icon"]}
+tauri-plugin-dialog="2"
+tauri-plugin-single-instance="2"
+serde_json.workspace=true
+
+ccb-capture={path="../../crates/capture"}
+ccb-win-platform={path="../../crates/win-platform"}
+sha2.workspace=true

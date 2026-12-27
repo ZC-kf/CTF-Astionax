@@ -1,0 +1,13 @@
+[package]
+name="ccb-commands"
+edition.workspace=true
+version.workspace=true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace=true
+publish=false
+
+[dependencies]
+ccb-domain.workspace=true
+ccb-archive.workspace=true
+serde_json.workspace=true
