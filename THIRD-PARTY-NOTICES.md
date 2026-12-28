@@ -52,6 +52,10 @@ CTF-Astionax中枢 依据 GPL-3.0-or-later 发布。本文件列出程序直接�
 - **@vitejs/plugin-react** — MIT，Vite Contributors。React 的 Vite 插件。
 - **@types/react / @types/react-dom** — MIT，DefinitelyTyped Contributors。React 类型声明。
 
+## Windows 安装包组件（Setup.exe 内置）
+
+- **Microsoft .NET 10 Runtime / Windows Forms** — Microsoft .NET Library License（MIT 风格条款），Copyright (c) .NET Foundation and Contributors / Microsoft Corporation。安装包为单文件自包含发布，内置 .NET 运行时以运行安装器；许可全文见 `THIRD-PARTY-DOTNET-LICENSE.txt`，运行时第三方声明见 `THIRD-PARTY-DOTNET-ThirdPartyNotices.txt`。
+
 ## 可选外部组件（不随本软件分发）
 
 - **OBS Studio 31+** — GPL-2.0，OBS Project。可选的本机录制底座；如启用 OBS 录制，需由用户在本机安装并遵守 GPL-2.0 条款。

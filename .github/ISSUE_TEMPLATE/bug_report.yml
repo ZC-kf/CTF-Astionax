@@ -1,0 +1,54 @@
+name: 问题反馈 / Bug report
+description: 报告 CTF-Astionax中枢 的缺陷或异常行为
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请先确认没有在内容中包含 API Key、平台 Token、Cookie、个人路径或比赛私密数据。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 程序「关于」页面显示的版本，例如 v2026.12.28.2
+      placeholder: v2026.12.28.2
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: 安装方式
+      options:
+        - GitHub Release 安装包（Setup.exe）
+        - 从源码构建
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 请描述实际现象与预期行为；如有报错，请贴出脱敏后的关键日志。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 尽量给出从启动到出现问题的步骤。
+      placeholder: |
+        1. 启动程序并确认免责声明
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: 确认
+      options:
+        - label: 我已确认内容不包含任何密钥、Token、Cookie、个人路径或比赛私密数据
+          required: true
+        - label: 此问题仅涉及 CTF 竞赛解题学习用途，不涉及任何未授权测试或违法用途
+          required: true
