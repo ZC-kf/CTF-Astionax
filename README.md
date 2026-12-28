@@ -67,7 +67,7 @@ CTF-Astionax中枢 是一款面向 Windows 的本地 CTF 比赛档案与协作�
 
 | 文件 | 说明 |
 |:---|:---|
-| `CTF-Astionax中枢-Setup-<版本>.exe` | **推荐**。Windows 安装包，内置桌面程序与许可证文档，当前用户安装，无需管理员权限 |
+| `CTF-Astionax-Setup-<版本>.exe` | **推荐**。Windows 安装包，内置桌面程序与许可证文档，当前用户安装，无需管理员权限 |
 | `CTF-Astionax-v<版本>-source.zip` | 完整源码快照（不含 `.git`、`target`、`node_modules` 等构建目录） |
 | `<文件>.sha256` / `SHA256SUMS` | 校验文件，安装包自动更新会下载并校验对应 `.sha256` |
 
@@ -76,7 +76,7 @@ CTF-Astionax中枢 是一款面向 Windows 的本地 CTF 比赛档案与协作�
 **静默安装**：
 
 ```powershell
-CTF-Astionax中枢-Setup-2026.12.28.2.exe --target D:\Apps\CTF-Astionax中枢 --silent --no-launch
+CTF-Astionax-Setup-2026.12.28.2.exe --target D:\Apps\CTF-Astionax中枢 --silent --no-launch
 ```
 
 更多参数与安装布局见 [installer/README.md](installer/README.md)。
@@ -84,8 +84,8 @@ CTF-Astionax中枢-Setup-2026.12.28.2.exe --target D:\Apps\CTF-Astionax中枢 --
 **校验下载文件**：
 
 ```powershell
-Get-FileHash .\CTF-Astionax中枢-Setup-2026.12.28.2.exe -Algorithm SHA256
-Get-Content .\CTF-Astionax中枢-Setup-2026.12.28.2.exe.sha256
+Get-FileHash .\CTF-Astionax-Setup-2026.12.28.2.exe -Algorithm SHA256
+Get-Content .\CTF-Astionax-Setup-2026.12.28.2.exe.sha256
 ```
 
 ## 核心协作组件致谢与引用
@@ -122,7 +122,7 @@ cargo build --release --workspace --locked
 # 3. 或一键构建便携版（本地已有 Cargo 缓存与依赖时）
 pwsh -File tools/portable-build.ps1
 
-# 4. 构建干净的 Windows 安装包（输出 dist/CTF-Astionax中枢-Setup-<版本>.exe 与 .sha256）
+# 4. 构建干净的 Windows 安装包（输出 dist/CTF-Astionax-Setup-<版本>.exe 与 .sha256）
 python tools/build_installer.py
 ```
 

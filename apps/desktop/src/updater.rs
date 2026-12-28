@@ -2,7 +2,7 @@
 //!
 //! 发布约定（详见 docs/UPDATER.md）：
 //! - Release tag 使用 `v<版本号>`，例如 `v2026.12.28.2`；
-//! - 资产提供 Windows 安装包 `CTF-Astionax中枢-Setup-<版本>.exe` 或便携 zip；
+//! - 资产提供 Windows 安装包 `CTF-Astionax-Setup-<版本>.exe` 或便携 zip；
 //! - 推荐同时上传 `<资产文件名>.sha256`（或 `SHA256SUMS`），用于安装前校验。
 
 use ccb_win_platform::{download_to_file, http};

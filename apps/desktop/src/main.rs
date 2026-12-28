@@ -2157,7 +2157,7 @@ fn deps_component(
 }
 
 /// 本机安装包优先级：根目录 `04-Setup/Setup.exe`（完整安装器，自带修复组件，无需联网），
-/// 其次根目录 `CTF-Astionax中枢-Setup-*.exe`（多个取最新修改的一个）。
+/// 其次根目录 `CTF-Astionax-Setup-*.exe`（多个取最新修改的一个）。
 fn find_local_installer(root: &Path) -> Value {
     let setup = root.join("04-Setup").join("Setup.exe");
     if setup.is_file() {
@@ -2178,7 +2178,9 @@ fn find_local_installer(root: &Path) -> Value {
                 continue;
             };
             let lower = name.to_lowercase();
-            if (lower.starts_with("ctf-astionax中枢-setup-") || lower.starts_with("astionax中枢-setup-"))
+            if (lower.starts_with("ctf-astionax-setup-")
+                || lower.starts_with("ctf-astionax中枢-setup-")
+                || lower.starts_with("astionax中枢-setup-"))
                 && lower.ends_with(".exe")
             {
                 let modified = entry

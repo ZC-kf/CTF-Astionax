@@ -15,7 +15,7 @@ python tools/build_installer.py
 1. 校验 `ui/src/legal.ts` 的 `APP_VERSION` 与 `installer/Program.cs` 的 `Version` 一致；
 2. 将三个 exe、README、`LICENSE`、`NOTICE.md`、`THIRD-PARTY-NOTICES.md`、`THIRD-PARTY.txt`、`THIRD-PARTY-DOTNET-LICENSE.txt`、`THIRD-PARTY-DOTNET-ThirdPartyNotices.txt`、`DESKTOP.md` 与 `docs/` 关键文档放入载荷；
 3. 生成 `installer/payload.zip` 并嵌入安装器；
-4. 输出 `dist/CTF-Astionax中枢-Setup-<版本>.exe` 与同名 `.sha256`。
+4. 输出 `dist/CTF-Astionax-Setup-<版本>.exe` 与同名 `.sha256`。
 
 构建需要 .NET 10 SDK（从 `PATH` 查找 `dotnet`，可用环境变量 `DOTNET_EXE` 指定完整路径）。
 
@@ -36,7 +36,7 @@ README.md / LICENSE / NOTICE.md / THIRD-PARTY-*.md/.txt / docs/
 ## 静默参数
 
 ```powershell
-CTF-Astionax中枢-Setup-<版本>.exe --target D:\some\dir --silent --no-shortcuts --no-launch
+CTF-Astionax-Setup-<版本>.exe --target D:\some\dir --silent --no-shortcuts --no-launch
 ```
 
 - `--target <目录>`：安装位置（默认 `%LOCALAPPDATA%\Programs\CTF-Astionax中枢`）

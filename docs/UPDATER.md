@@ -9,7 +9,7 @@
 1. 版本号以界面 `ui/src/legal.ts` 的 `APP_VERSION` 为准，格式如 `2026.12.28.2`。
 2. GitHub Release 使用带前缀 `v` 的 tag，例如 `v2026.12.28.2`；`tag_name` 去掉首个 `v` 后与 `APP_VERSION` 按点分数字比较。
 3. Release 资产命名建议（按优先级自动挑选推荐资产）：
-   - Windows 安装包：`CTF-Astionax中枢-Setup-<版本>.exe`（优先）
+   - Windows 安装包：`CTF-Astionax-Setup-<版本>.exe`（优先；使用 ASCII 文件名，避免 GitHub 自动替换非 ASCII 字符导致发布资产名与校验文件名不一致）
    - 或 Windows 便携包：`CTF-Astionax中枢-<版本>-windows-x64.zip`
 4. 必须同时上传校验文件（否则关于页会禁止自动安装）：
    - 推荐 `<资产文件名>.sha256`，内容为 64 位十六进制 SHA-256；
@@ -29,9 +29,9 @@ cargo build --release --workspace --locked
 pwsh -File tools/portable-build.ps1
 
 # 3) 生成校验文件（以安装包为例）
-Get-FileHash .\CTF-Astionax中枢-Setup-<版本>.exe -Algorithm SHA256 |
-  ForEach-Object { "$($_.Hash.ToLower())  CTF-Astionax中枢-Setup-<版本>.exe" } |
-  Set-Content -Encoding ascii CTF-Astionax中枢-Setup-<版本>.exe.sha256
+Get-FileHash .\CTF-Astionax-Setup-<版本>.exe -Algorithm SHA256 |
+  ForEach-Object { "$($_.Hash.ToLower())  CTF-Astionax-Setup-<版本>.exe" } |
+  Set-Content -Encoding ascii CTF-Astionax-Setup-<版本>.exe.sha256
 
 # 4) 创建 GitHub Release 并上传资产
 gh release create v<版本> --repo ZC-kf/CTF-Astionax --title "CTF-Astionax中枢 v<版本>" --notes-file <说明文件> <安装包> <安装包.sha256>

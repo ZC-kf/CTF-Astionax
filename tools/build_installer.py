@@ -9,7 +9,7 @@
   1. 收集 open-source 版本桌面程序与许可证文档到 build/installer/payload；
   2. 生成 installer/payload.zip；
   3. dotnet publish 单文件 WinForms 安装器（installer/CTFAstionaxSetup.csproj）；
-  4. 复制为 dist/CTF-Astionax中枢-Setup-<版本>.exe 并写出 .sha256。
+  4. 复制为 dist/CTF-Astionax-Setup-<版本>.exe 并写出 .sha256。
 """
 from __future__ import annotations
 
@@ -153,7 +153,7 @@ def main() -> int:
     built = publish_installer(version)
 
     DIST.mkdir(parents=True, exist_ok=True)
-    out_name = f"CTF-Astionax中枢-Setup-{version}.exe"
+    out_name = f"CTF-Astionax-Setup-{version}.exe"
     out = DIST / out_name
     shutil.copy2(built, out)
     digest = sha256_file(out)
