@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {Lock, Scale, ShieldCheck, TriangleAlert} from 'lucide-react'
+import {BadgeCheck, Lock, Scale, ShieldCheck, TriangleAlert} from 'lucide-react'
 import brandLogo from './assets/ax-brand.png'
 import {APP_NAME, AUTHOR, DISCLAIMER_TITLE, LICENSE, ORG} from './legal'
 import './disclaimer.css'
@@ -62,18 +62,19 @@ export function StartupDisclaimer({onAccept}: {onAccept: () => void}) {
 
         <p className="disclaimer-license"><Scale/> 依据 <strong>{LICENSE}</strong> 许可发布 · 完整条款见程序随附 <code>LICENSE</code> 文件</p>
 
-        <label className="disclaimer-check">
-          <input type="checkbox" checked={read} onChange={e => setRead(e.target.checked)}/>
-          <span>我已阅读并同意上述免责声明：<strong>仅将本软件用于 CTF 解题学习</strong>，并遵守当地法律法规。</span>
+        <label className={`disclaimer-check${read ? ' checked' : ''}`}>
+          <input type="checkbox" checked={read} aria-required="true" onChange={e => setRead(e.target.checked)}/>
+          <span className="disclaimer-check-text">我已阅读并同意上述免责声明：<strong>仅将本软件用于 CTF 解题学习</strong>，并遵守当地法律法规。</span>
+          <span className={`disclaimer-check-state${read ? ' on' : ''}`}>{read ? <><BadgeCheck/>已同意</> : <><Lock/>必选</>}</span>
         </label>
 
         <footer className="disclaimer-actions">
-          <button className="primary" disabled={!read} onClick={onAccept}><ShieldCheck/>确认并进入</button>
-          <div className="disclaimer-hint">
-            <Lock/>
-            <span>本页不可跳过 · 未勾选无法进入；如不同意，请关闭窗口退出程序。</span>
+          <button className={`primary disclaimer-confirm${read ? ' ready' : ''}`} disabled={!read} onClick={onAccept}><ShieldCheck/>确认并进入</button>
+          <div className={`disclaimer-hint${read ? ' ready' : ''}`} aria-live="polite">
+            {read ? <><BadgeCheck/><span>已勾选同意，可以进入程序。</span></> : <><Lock/><span>请先勾选上方「我已阅读并同意」后再进入。</span></>}
           </div>
         </footer>
+        <p className="disclaimer-bottom-note"><Lock/> 本页不可跳过 · 未勾选无法进入；如不同意，请关闭窗口退出程序。</p>
 
         <p className="disclaimer-foot">作者：{AUTHOR} · {ORG}</p>
       </article>

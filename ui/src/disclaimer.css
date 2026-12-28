@@ -28,17 +28,30 @@
 .disclaimer-license svg{width:13px;height:13px;color:var(--accent,#A67DF2)}
 .disclaimer-license strong{color:#D6C4FF;font-weight:600}
 .disclaimer-license code{font-family:Consolas,"Courier New",monospace;font-size:10.5px;color:#D6C4FF}
-.disclaimer-check{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border:1px solid #35353D;border-radius:9px;background:#141418;cursor:pointer;line-height:1.65;font-size:12.8px;color:#E9E9EF;transition:border-color .15s,background .15s}
-.disclaimer-check:hover{border-color:#4A4A55;background:#17171C}
-.disclaimer-check input{appearance:none;width:18px;height:18px;margin:2px 0 0;flex:none;border:1px solid #5A5A65;border-radius:5px;background:#0B0B0D;display:grid;place-items:center;cursor:pointer;transition:border-color .15s,background .15s}
-.disclaimer-check input:checked{border-color:var(--accent,#A67DF2);background:var(--accent,#A67DF2)}
-.disclaimer-check input:checked::after{content:"";width:9px;height:5px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(-45deg) translate(1px,-1px)}
+.disclaimer-check{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:13px 14px;border:1px solid #3A3A44;border-radius:10px;background:#131318;cursor:pointer;line-height:1.65;font-size:12.8px;color:#E9E9EF;transition:border-color .16s,background .16s,box-shadow .16s}
+.disclaimer-check:hover{border-color:#52525F;background:#16161C}
+.disclaimer-check.checked{border-color:rgba(166,125,242,.72);background:linear-gradient(90deg,rgba(166,125,242,.14),rgba(166,125,242,.045));box-shadow:inset 0 0 0 1px rgba(166,125,242,.14)}
+.disclaimer-check input{appearance:none;width:20px;height:20px;margin:0;flex:none;border:1px solid #5A5A65;border-radius:6px;background:#0B0B0D;display:grid;place-items:center;cursor:pointer;transition:border-color .16s,background .16s,box-shadow .16s}
+.disclaimer-check.checked input{border-color:var(--accent,#A67DF2);background:linear-gradient(180deg,#B795FF,#9A72F5);box-shadow:0 0 0 3px rgba(166,125,242,.14)}
+.disclaimer-check input:checked::after{content:"";width:10px;height:6px;border-left:2px solid #0A0714;border-bottom:2px solid #0A0714;transform:rotate(-45deg) translate(1px,-1px)}
 .disclaimer-check input:focus-visible{outline:2px solid var(--accent,#A67DF2);outline-offset:3px}
-.disclaimer-check strong{color:#fff;font-weight:600}
-.disclaimer-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px}
-.disclaimer-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:152px;padding:9px 20px;font-size:13.5px;font-weight:600}
-.disclaimer-actions button svg{width:15px;height:15px}
-.disclaimer-hint{display:flex;align-items:flex-start;gap:6px;max-width:360px;color:var(--muted,#8E8E9A);font-size:11px;line-height:1.55}
-.disclaimer-hint svg{flex:none;width:12px;height:12px;margin-top:2px;color:#8E8E9A}
-.disclaimer-foot{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line,#2B2B30);color:#777783;font-size:11px;text-align:center;letter-spacing:.01em}
-@media(max-width:620px){.disclaimer-card{padding:18px 16px 15px;max-height:calc(100vh - 20px)}.disclaimer-bar{align-items:flex-start;flex-direction:column;gap:8px}.disclaimer-actions{align-items:flex-start;flex-direction:column;gap:9px}.disclaimer-actions button{width:100%}.disclaimer-hint{max-width:none}.disclaimer-title-row h1{font-size:1.28rem}.disclaimer-shield{display:none}}
+.disclaimer-check strong{color:#fff;font-weight:650}
+.disclaimer-check-text{min-width:0}
+.disclaimer-check-state{display:inline-flex;align-items:center;gap:4px;flex:none;padding:3px 8px;border:1px solid #363640;border-radius:999px;background:#0F0F13;color:#8E8E9A;font-size:10.5px;font-weight:600;line-height:1.3;white-space:nowrap;transition:color .16s,border-color .16s,background .16s}
+.disclaimer-check-state svg{width:12px;height:12px}
+.disclaimer-check-state.on{color:#B9F0CD;border-color:rgba(80,190,120,.4);background:rgba(80,190,120,.09)}
+.disclaimer-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:15px}
+.disclaimer-actions button.disclaimer-confirm{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:196px;height:44px;padding:0 24px;border:1px solid rgba(166,125,242,.68);border-radius:9px;background:linear-gradient(180deg,#BE9FFF,#9366F2);color:#0A0714;font-size:14px;font-weight:700;letter-spacing:.02em;box-shadow:0 10px 26px rgba(139,92,246,.28);cursor:pointer;transition:transform .14s,box-shadow .14s,filter .14s,background .14s,border-color .14s}
+.disclaimer-actions button.disclaimer-confirm svg{width:17px;height:17px}
+.disclaimer-actions button.disclaimer-confirm.ready:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 13px 30px rgba(139,92,246,.38)}
+.disclaimer-actions button.disclaimer-confirm.ready:active:not(:disabled){transform:translateY(0);filter:brightness(.98)}
+.disclaimer-actions button.disclaimer-confirm:focus-visible{outline:2px solid #F1EAFF;outline-offset:3px}
+.disclaimer-actions button.disclaimer-confirm:disabled{cursor:not-allowed;border-color:#34343F;background:#222229;color:#6D6D79;box-shadow:none;filter:none;opacity:1}
+.disclaimer-hint{display:flex;align-items:center;gap:6px;max-width:360px;color:var(--muted,#8E8E9A);font-size:11.5px;line-height:1.55}
+.disclaimer-hint svg{flex:none;width:13px;height:13px;color:#8E8E9A}
+.disclaimer-hint.ready{color:#A6DDBB}
+.disclaimer-hint.ready svg{color:#7FD5A0}
+.disclaimer-bottom-note{display:flex;align-items:center;justify-content:center;gap:5px;margin:11px 0 0;color:#777783;font-size:10.5px;line-height:1.5;text-align:center}
+.disclaimer-bottom-note svg{flex:none;width:11px;height:11px}
+.disclaimer-foot{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line,#2B2B30);color:#777783;font-size:11px;text-align:center;letter-spacing:.01em}
+@media(max-width:620px){.disclaimer-card{padding:18px 16px 15px;max-height:calc(100vh - 20px)}.disclaimer-bar{align-items:flex-start;flex-direction:column;gap:8px}.disclaimer-check{grid-template-columns:auto 1fr;gap:10px}.disclaimer-check-state{grid-column:2;justify-self:start}.disclaimer-actions{align-items:stretch;flex-direction:column;gap:9px}.disclaimer-actions button.disclaimer-confirm{width:100%}.disclaimer-hint{max-width:none;justify-content:center}.disclaimer-title-row h1{font-size:1.28rem}.disclaimer-shield{display:none}}
